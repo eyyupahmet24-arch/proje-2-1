@@ -4,6 +4,8 @@
 
 **Sıra.** Her faz bir öncekinin doğrulanmış çıktısını kullanır. Faz başında belirtilen testler ve çıkış koşulu o fazın teslimini belirler.
 
+Gerçekleştirilen deneyler, sonuçlar, uygulama kararları ve açık kapsam [teknik raporda](TEKNIK-RAPOR.md#fazlar-ve-teslim-durumu) birlikte yer alır.
+
 | Faz | Durum | Çıkışta elde edilecek çıktı |
 |---|---|---|
 | 0 · Fizibilite | Tamamlandı | Wikimedia aktarımı doğrulandı. 1.500 makalede VB ve atlama pilotu çalıştı. |
@@ -13,8 +15,9 @@
 | 4 · Wikimedia otomasyonu ve ölçek | Yerel aktarım doğrulandı | 709.174 makale diske aktarıldı. 89 parça ve 306 sorgu doğrulandı. Zamanlanmış bulut yayını bekliyor. |
 | 5 · Ölçüm ve analiz | İlk deney tamamlandı | 333 Boole sorgusu ve 10 Türkçe aday senaryosu ölçüldü. Alternatif atlama aralıkları, ham CSV, Zipf ve Heaps grafikleri bekliyor. |
 | 6A · Türkçe metinden Boole sorgusu | Yerel model karşılaştırması tamamlandı | 1.000 uzun sorguda Python, Qwen ve Gemma ölçüldü. Konu dışlaması ve bağımsız doğal sorgu doğrulaması açık. |
-| 6B · BM25 puanlama ve sonuç listesi | 6A sonrasında | Aday belgeleri puanlama ve Cranfield kalite ölçümleri. |
-| 7 · Web demo ve teslim | Bekliyor | Arama sitesi, sorgu izi, teknik rapor ve sunum senaryosu. |
+| 6B · BM25 puanlama ve sonuç listesi | Tamamlandı | BM25 ve 225 sorguluk Cranfield deneyi. Türkçe etiketli sıralama ölçümü açık. |
+| 7 · Web demo ve teslim | GitHub teslimi doğrulandı | Kaynak, rapor ve temiz klon demosu hazır. Web yayını açık. |
+| 8 · Masaüstü demo | Doğrulandı | Windows kurulumu, sorgu izi ve BM25 açıklaması. |
 
 ## Faz 1 · Temel motor
 

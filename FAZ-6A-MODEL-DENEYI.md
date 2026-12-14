@@ -118,7 +118,9 @@ python -X utf8 -m arama21.intent_compare .local/faz-6a/long/test.json .local/faz
 | Qwen3.5-4B | 63/85 (%74,1) | 2,81 sn | 1.796 |
 | Gemma 4 E4B | 54/85 (%63,5) | 5,14 sn | 3.367 |
 
-Üç koşu aynı sorgu kimlikleriyle eşleştirildi. Qwen4, konu dışlama ailesinde 11/19 tam eşleşme verdi. Reddedilen 21 yanıtın 16'sında JSON alanları ve 5'inde sözcük dışlaması doğrulamadan geçmedi. Bu 85 yanıtın hiçbiri çıktı tavanında kesilmedi. Qwen4 gecikmesi ağ süresini içerir. Kota için bekleme süreleri ayrı kaydedildi. Bu ölçümler 85 sorguluk ara sonuçtur. `.local/faz-6a/long/comparison-qwen4-partial.json` aynı örneklemin ayrıntılarını içerir. 1.000 sorgu bittiğinde tam karşılaştırma ayrı dosya olarak yazılır.
+Üç koşu aynı sorgu kimlikleriyle eşleştirildi. Qwen4, konu dışlama ailesinde 11/19 tam eşleşme verdi. Reddedilen 21 yanıtın 16'sında JSON alanları ve 5'inde sözcük dışlaması doğrulamadan geçmedi. Bu 85 yanıtın hiçbiri çıktı tavanında kesilmedi. Qwen4 gecikmesi ağ süresini içerir. Kota için bekleme süreleri ayrı kaydedildi. `.local/faz-6a/long/comparison-qwen4-partial.json` bu 85 sorguluk ara örneklemin ayrıntılarını içerir.
+
+Çalışma 635 sorgu tamamlandığında durduruldu. Aynı sorgu kimliklerinde standart yerel Qwen 473/635, Qwen4 Gateway 466/635 tam eşleşme verdi. Bu 635 girdideki konu dışlamalarının 61/150’si Qwen4 ile, 0/150’si yerel Qwen ile tam eşleşti. Kayıtlı Qwen4 yanıtlarından fazladan JSON alanları ayıklandığında 520/635 elde edildi. Bu son ölçüm yeni bir model koşusu olmadan, aynı veride yapılan tanı analizidir. [Birleşik teknik rapor](TEKNIK-RAPOR.md#qwen4-bulut-ve-türkçe-sft-deneyleri)
 
 ## Türkçe SFT · Python desteği karşılaştırması
 
