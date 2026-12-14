@@ -1,0 +1,66 @@
+name: Publish the Windows release's Wikipedia index
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published Windows release tag
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-index:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Extract and publish the index
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $root = Join-Path $env:RUNNER_TEMP 'arama21-release'
+          $installed = Join-Path $root 'installed'
+          $stage = Join-Path $root 'archive'
+          $archive = Join-Path $root 'Arama21-Turkce-Vikipedi-Dizini.zip'
+          New-Item -ItemType Directory -Force -Path $root,$stage | Out-Null
+
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$env:RELEASE_TAG" | ConvertFrom-Json
+          $asset = $release.assets | Where-Object name -eq 'Arama21-Kurulum.exe'
+          if ($release.draft -or !$asset.digest) { throw 'The published Windows installer is required.' }
+          gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern $asset.name --dir $root
+          $installer = Join-Path $root $asset.name
+          $observed = 'sha256:' + (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($observed -ne $asset.digest) { throw 'Installer checksum mismatch.' }
+
+          $arguments = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="' + $installed + '"'
+          $process = Start-Process -FilePath $installer -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Windows installer exited with $($process.ExitCode)." }
+
+          $data = Join-Path $installed '_internal/data'
+          $manifest = Get-Content -LiteralPath (Join-Path $data 'collection.json') -Raw | ConvertFrom-Json
+          $shards = @(Get-ChildItem -LiteralPath (Join-Path $data 'vb') -Filter 'part-*' -Directory)
+          if ($manifest.format -ne 'arama21-segments' -or $null -ne $manifest.build.limit -or
+              $shards.Count -ne $manifest.shards.Count -or $shards.Count -eq 0) {
+            throw 'The package does not contain the full index described by its manifest.'
+          }
+          foreach ($shard in $shards) {
+            if (!(Test-Path -LiteralPath (Join-Path $shard.FullName 'skips.bin'))) { throw "Missing skip table: $shard" }
+          }
+
+          Copy-Item -LiteralPath $data -Destination (Join-Path $stage 'full-index') -Recurse
+          Copy-Item -LiteralPath (Join-Path $installed 'DAGITIM-NOTLARI.md') -Destination $stage
+          tar.exe -a -cf $archive -C $stage full-index DAGITIM-NOTLARI.md
+          $entries = @(tar.exe -tf $archive)
+          if ($entries -notcontains 'full-index/collection.json' -or
+              @($entries | Where-Object { $_.EndsWith('/skips.bin') }).Count -ne $shards.Count) {
+            throw 'The ZIP contents do not match the installed index.'
+          }
+          gh release upload $env:RELEASE_TAG $archive --repo $env:GITHUB_REPOSITORY
+          Get-FileHash -LiteralPath $archive -Algorithm SHA256
+          Write-Output "$($manifest.counts.main_articles) articles across $($shards.Count) shards"
