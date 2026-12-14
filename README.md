@@ -38,7 +38,13 @@ Kaynak demo, **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı 
 
 ## Tam dizini kaynak kodla kullan
 
-[709.174 belgeli hazır arama dizinini indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Turkce-Vikipedi-Dizini.zip). Bu ZIP, Windows paketinin kullandığı 89 parçalı arama dizinini içerir. Dosyayı klonladığın depo klasörüne kaydet ve PowerShell’de şu komutları çalıştır.
+Windows paketini varsayılan konuma kurduysan klonladığın depodaki kaynak kodu paketin kendi verisiyle açabilirsin. PowerShell’de depo klasöründen çalıştır.
+
+```powershell
+python scripts/start-desktop.py --index "$env:LOCALAPPDATA/Programs/Arama21/_internal/data"
+```
+
+Windows paketi kurmadan kullanmak için [709.174 belgeli hazır arama dizinini indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Turkce-Vikipedi-Dizini.zip). Bu ZIP aynı 89 parçalı arama dizinini içerir. Dosyayı depo klasörüne kaydet ve PowerShell’de şu komutları çalıştır.
 
 ```powershell
 Expand-Archive -LiteralPath .\Arama21-Turkce-Vikipedi-Dizini.zip -DestinationPath .local/wiki-release
