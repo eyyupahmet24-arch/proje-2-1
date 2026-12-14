@@ -34,7 +34,18 @@ Kaynak demo, **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı 
 | `kömür` | Bir sonuç, Kömür |
 | `Erzincan` | Sıfır sonuç, örnek belgelerde geçmiyor |
 
-**Adım adım gözlemleme** sekmesinde Boole işlemlerini, aday belge kimliklerini ve BM25 puan katkılarını inceleyebilirsin. Bir sonuç kartı belgeyi açar. Genel Vikipedi araması için [tam Windows paketini](#windowsta-tam-sürümü-kur) aç veya [tam dizini](#türkçe-wikipedia--yerel-aktarım) kurup `python scripts/start-desktop.py --index .local/trwiki-2026-11-01/full-index` komutunu çalıştır.
+**Adım adım gözlemleme** sekmesinde Boole işlemlerini, aday belge kimliklerini ve BM25 puan katkılarını inceleyebilirsin. Bir sonuç kartı belgeyi açar.
+
+## Tam dizini kaynak kodla kullan
+
+[709.174 belgeli hazır arama dizinini indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Turkce-Vikipedi-Dizini.zip). Bu ZIP, Windows paketinin kullandığı 89 parçalı arama dizinini içerir. Dosyayı klonladığın depo klasörüne kaydet ve PowerShell’de şu komutları çalıştır.
+
+```powershell
+Expand-Archive -LiteralPath .\Arama21-Turkce-Vikipedi-Dizini.zip -DestinationPath .local/wiki-release
+python scripts/start-desktop.py --index .local/wiki-release/full-index
+```
+
+Linux ve macOS’ta ZIP’i açtıktan sonra `python3 scripts/start-desktop.py --index <full-index-klasörü>` kullan. `--index` yolunu, içinde `collection.json` bulunan klasöre ver. Dizin hazır olduğu için veri aktarımı veya yeniden dizinleme gerekmez. Ham Vikipedi dökümünden aynı veri hattını yürütmek için [yerel aktarım adımlarına](#türkçe-wikipedia--yerel-aktarım) bak.
 
 ## Komut satırı ve testler
 
