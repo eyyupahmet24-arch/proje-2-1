@@ -47,7 +47,7 @@ def prepare_demo(python):
         staged = Path(work) / "index"
         wiki = [str(python), "-X", "utf8", "-m", "arama21.wiki"]
         subprocess.run(
-            [*wiki, "build", str(archive), str(staged), "--batch-size", "2", "--workers", "1"],
+            [*wiki, "build", str(archive), str(staged), "--limit", "3", "--batch-size", "2", "--workers", "1"],
             cwd=ROOT, check=True,
         )
         subprocess.run([*wiki, "build-skips", str(staged)], cwd=ROOT, check=True)

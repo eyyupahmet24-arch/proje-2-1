@@ -275,7 +275,7 @@ Qt denemesinde karttan belge açma, görsel yükleme, son DocID sayfasına geçm
 
 ## Tekrar üretim ve ölçümlerin yorumu
 
-2.1.0 teslimi hazırlanırken 99 otomatik test ve 225 sorgulu Cranfield deneyi tekrar çalıştırıldı. Cranfield’da terim birleşimi ve BM25, MAP 0,30569 ve nDCG@10 0,30167 verdi. 50.000 Vikipedi belgesindeki 333 sorguda u32, VB ve VB + Skip biçimleri bağımsız metin taramasıyla aynı DocID sonuçlarını üretti. Önceki yerel ve bulut model ölçümleri tarihsel deney kayıtlarıdır. Otomatik testler model yanıtlarının işlenmesini sınar.
+2.1.0 teslimi hazırlanırken 100 otomatik test ve 225 sorgulu Cranfield deneyi çalıştırıldı. Yeni demo testi örnek dizinin oluşturulmasını, tekrar kullanılmasını ve üç örnek sorguyu denetler. Cranfield’da terim birleşimi ve BM25, MAP 0,30569 ve nDCG@10 0,30167 verdi. 50.000 Vikipedi belgesindeki 333 sorguda u32, VB ve VB + Skip biçimleri bağımsız metin taramasıyla aynı DocID sonuçlarını üretti. Önceki yerel ve bulut model ölçümleri tarihsel deney kayıtlarıdır. Otomatik testler model yanıtlarının işlenmesini sınar.
 
 - **Algoritma doğruluğu:** `python -m unittest discover -s tests -v` ile otomatik paket çalışır. Düz ve sıkıştırılmış biçimlerde eşitliğin tek belge sayısı üzerinden değil, DocID dizileri üzerinden denetlendiği deney kodu depodadır. [Boole karşılaştırması](arama21/wiki_benchmark.py)
 - **Performans:** Döküm tarihini, dizin biçimini, parça düzenini ve tekrar sayısını sabitleyerek Faz 3 ve Faz 5 komutlarını çalıştırın. Tarihsel raporlarda adı geçen `.local/` JSON dosyaları bu komutların yerel çıktılarıdır. [Atlama ölçümü komutları](FAZ-3-DENEY-RAPORU.md#6-tekrar-çalıştırma)
