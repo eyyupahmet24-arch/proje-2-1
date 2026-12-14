@@ -1,36 +1,52 @@
 # Proje 2.1 · Türkçe Wikipedia arama motoru
 
-Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüstü uygulaması. Kalıcı ters dizin 32 bit düz veya Gap + Variable Byte biçiminde kurulabilir. [Teknik proje raporu ve ekip bilgisi](TEKNIK-RAPOR.md) · [Faz planı](FAZ-PLANI.md)
+Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüstü uygulaması. Kalıcı ters dizin 32 bit düz veya Gap + Variable Byte biçiminde kurulabilir. [Teknik rapor](TEKNIK-RAPOR.md) · [Teknik rapor PDF](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Teknik-Proje-Raporu.pdf) · [Faz planı](FAZ-PLANI.md)
+
+[Akademik teknik raporu PDF olarak aç](output/pdf/Arama21-Teknik-Proje-Raporu.pdf)
+
+## Windows’ta tam sürümü kur
+
+1. [Arama21-Kurulum.exe dosyasını indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Kurulum.exe) ve Windows x64 üzerinde çalıştır. İndirme yaklaşık 890 MB.
+2. Son ekrandaki **Arama 2.1’i aç** seçeneğini işaretli bırak ve **Bitir**’e bas. Sonraki açılışlarda Başlat menüsündeki **Arama 2.1** kısayolunu kullan.
+3. Açılış ekranında 89 dizin parçasının yüklenmesini bekle. Sağ üstte **Yerel dizin · 709.174 belge** göründüğünde `Erzincan` gibi bir konu veya `güneş AND enerji` gibi bir Boole sorgusu ara.
+
+Windows paketi Python çalışma zamanını ve 1 Kasım 2026 tarihli tam Türkçe Vikipedi dizinini içerir. Arama ve belge okuma ilk açılış dahil çevrimdışı çalışır. Kart görselleri bağlantı gerektirir. [Sürüm ve SHA-256 bilgisi](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest) · [Veri kaynağı ve lisanslar](DAGITIM-NOTLARI.md)
 
 ## Klon ve kurulum
 
-Git ve Python 3.11 veya üstü gerekir. Teslim denemesi Windows x64 ve Python 3.12 ile yapılmıştır. İlk bağımlılık kurulumu için internet gerekir. Komut satırı ve çevrimdışı masaüstü demosu örnek veriyi depodan okur ve ortam değişkeni veya API anahtarı gerektirmez. `pyproject.toml` temel bağımlılıkları ve isteğe bağlı bileşenleri tanımlar.
+Git, Python 3.11 veya üstü ve grafik masaüstü oturumu gerekir. İlk çalıştırmada bağımlılıklar internetten kurulur. API anahtarı gerekmez.
 
 ```powershell
 git clone https://github.com/eyyupahmet24-arch/proje-2-1.git
 cd proje-2-1
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install ".[wiki,desktop]"
-.\.venv\Scripts\python.exe -X utf8 -m arama21 examples/uc-belge.jsonl "kedi AND NOT mama"
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+python scripts/start-desktop.py
 ```
 
-Linux veya macOS üzerinde sanal ortam oluşturmak için `python3 -m venv .venv` komutunu, sonrasındaki Python çağrıları için `.venv/bin/python` yolunu kullanın. Yalnızca JSONL komut satırı kullanımı için `pip install .` yeterlidir. Vikipedi aktarımı ve bütün testler için `.[wiki]`, masaüstü demosu için `.[wiki,desktop]` kurulur. Qt arayüzünü açmak için grafik masaüstü oturumu gerekir.
-
-Örnek komut tek sonuç olarak `D2` başlıklı belgeyi döndürür. JSONL dosyasında her satır bir belge içerir. `title` ve `text` alanlarının ikisi de aranır. İngilizce analiz için `--language en`, gövdeleme yapmadan aramak için `--no-stemming` kullanılır.
+Son komut sanal ortamı kurar, örnek arama dizinini hazırlar ve masaüstü penceresini otomatik açar. Daha sonra aynı komutla tekrar açabilirsin. Linux veya macOS üzerinde `python3 scripts/start-desktop.py` kullan. Teslim denemesi Windows x64 ve Python 3.12 ile yapıldı.
 
 ## Masaüstü demosu
 
-Aşağıdaki komutlar depodaki üç sentetik makaleden küçük bir Vikipedi dizini kurar. Windows PowerShell örneğindeki Python yollarını Linux veya macOS üzerinde `.venv/bin/python` ile değiştirin.
+Kaynak demo, **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı üç örnek makaleyi açar. Uygulamanın sağ üstünde **Demo dizini · 3 belge** yazar.
+
+| Örnek sorgu | Beklenen sonuç |
+|---|---|
+| `güneş AND enerji` | İki sonuç, Güneş enerjisi ve Güneş kolektörü |
+| `kömür` | Bir sonuç, Kömür |
+| `Erzincan` | Sıfır sonuç, örnek belgelerde geçmiyor |
+
+**Adım adım gözlemleme** sekmesinde Boole işlemlerini, aday belge kimliklerini ve BM25 puan katkılarını inceleyebilirsin. Bir sonuç kartı belgeyi açar. Genel Vikipedi araması için [tam Windows paketini](#windowsta-tam-sürümü-kur) aç veya [tam dizini](#türkçe-wikipedia--yerel-aktarım) kurup `python scripts/start-desktop.py --index .local/trwiki-2026-11-01/full-index` komutunu çalıştır.
+
+## Komut satırı ve testler
+
+Masaüstü demosu açıldıktan sonra aşağıdaki komutları yeni bir PowerShell penceresinde depo klasöründen çalıştırabilirsin.
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import bz2; from pathlib import Path; root = Path('.local'); root.mkdir(exist_ok=True); (root / 'demo-wiki.xml.bz2').write_bytes(bz2.compress(Path('examples/demo-wiki.xml').read_bytes()))"
-.\.venv\Scripts\python.exe -X utf8 -m arama21.wiki build .local/demo-wiki.xml.bz2 .local/demo-index --limit 3 --batch-size 2 --workers 1
-.\.venv\Scripts\python.exe -X utf8 -m arama21.wiki build-skips .local/demo-index
-.\.venv\Scripts\python.exe -X utf8 -m arama21.desktop --index .local/demo-index --no-images
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -m arama21 examples/uc-belge.jsonl "kedi AND NOT mama"
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 ```
 
-Arama kutusuna `güneş AND enerji` yazın. İki sonuç gelir. **Adım adım gözlemleme** sekmesinde Boole işlemlerini, aday belge kimliklerini ve BM25 puan katkılarını inceleyebilir, bir karta tıklayarak belgeyi açabilirsiniz.
+Örnek komut `D2` belgesini döndürür. Masaüstünü açmadan testleri çalıştırmak için önce `python -m venv .venv`, sonra `.\.venv\Scripts\python.exe -m pip install ".[wiki]"` çalıştır. Linux ve macOS’ta sanal ortamın Python yolu `.venv/bin/python` olur. Yalnızca JSONL komut satırı kullanımı için `pip install .` yeterlidir. JSONL dosyasında her satır bir belge içerir. Hem `title` hem `text` aranır. İngilizce analiz için `--language en`, gövdelemeyi kapatmak için `--no-stemming` kullanılır.
 
 Aşağıdaki ayrıntılı örneklerde `python` komutunu sanal ortamın Python yolu ile çalıştırın veya sanal ortamı etkinleştirin.
 
@@ -72,6 +88,8 @@ python -m arama21 search .local/vb "kedi AND NOT mama"
 python -m pip install -e ".[wiki]"
 pwsh -NoProfile -File scripts/import-trwiki.ps1 -Date 2026-11-01 -Python .\.venv\Scripts\python.exe
 python -m arama21.wiki search .local/trwiki-2026-11-01/full-index "güneş AND enerji"
+python -m arama21.wiki build-skips .local/trwiki-2026-11-01/full-index
+python scripts/start-desktop.py --index .local/trwiki-2026-11-01/full-index
 ```
 
 Betik ham dökümü Wikimedia’nın `.bz2` biçiminde tutar. Ters dizinde DocID farkları ve TF, Variable Byte ile kodlanır. Tam aktarımda temiz başlık ve metin belge başına ayrı Zstandard kaydı olarak saklanır. Sonuç açılırken `documents.idx` tablosu ilgili kaydın bayt aralığını verir. Bu sayede bir belge için arşivin tamamını açmak gerekmez. Küçük deneylerin JSONL biçimi de okunabilir. Wikimedia sayfa ve revizyon kimlikleri XML’de mevcutsa saklanır. Şablon genişletme uygulanmadığı için yalnızca genişletilmiş görünümdeki bazı içerikler temiz metinde temsil edilmeyebilir.
@@ -169,8 +187,8 @@ Otomatik modda `güneş enerjisi` gibi girdiler işlenmiş terimlerin birleşimi
 Paketi yeniden oluşturmak için Windows x64 üzerinde Python, PyInstaller, Inno Setup 6 ve proje bağımlılıkları gerekir. `-Compiler` ile Inno Setup derleyicisinin konumu, `-Index` ile atlama işaretçili bir VB dizini seçilebilir. [Inno Setup](https://jrsoftware.org/inno-setup/downloads)
 
 ```powershell
-python -m pip install -e '.[wiki,desktop]' PyInstaller==6.22.3
-./scripts/build-windows.ps1 -Python (Get-Command python).Source
+python -m pip install -e '.[wiki,desktop]' PyInstaller==6.22.3 PySide6-Essentials==6.12.1 Pillow==12.3.0 lxml==6.2.1
+./scripts/build-windows.ps1 -Python (Get-Command python).Source -Index .local/trwiki-2026-11-01/full-index
 ```
 
 Hazır yerel dizinle kaynak koddan açmak için `python -m arama21.desktop` çalıştırın. Görselleri kapatmak için `--no-images` ekleyin.

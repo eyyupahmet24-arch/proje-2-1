@@ -16,7 +16,7 @@ Qwen3.5-4B, 709.174 makalelik yerel dizinde **732/1.000 tam aday eşleşmesi** v
 
 Konu dışlaması dışındaki gruplarda **732/750 (%97,6)** tam eşleşme var. Toplam 268 başarısızlığın 250’si konu dışlamasından geliyor. Örneğin “Pers hariç Roma ve imparatorluk üzerine kaynaklar” girdisinde model `Roma AND imparatorluk` kısmını doğru kurabiliyor. `Pers` sözcüğünü metinsel dışlama alanına yazarak, Pers İmparatorluğu’ndan söz eden alakalı Roma makalelerini de eleyecek bir plan öneriyor. Doğrulayıcı bu yüzden planı reddediyor.
 
-Modelin 1.000 yanıtı da normal sonlandı. Çıktı tavanı 80 token olmasına rağmen hiçbir yanıt bu tavanda kesilmedi. Bu veri, yalnızca çıktı tavanını yükseltmenin gözlenen hataları gidereceğine dair kanıt vermiyor. Düşünme modunu açmak ayrı bir deney. [Ham karşılaştırma](.local/faz-6a/long/comparison.json)
+Modelin 1.000 yanıtı da normal sonlandı. Çıktı tavanı 80 token olmasına rağmen hiçbir yanıt bu tavanda kesilmedi. Bu veri, yalnızca çıktı tavanını yükseltmenin gözlenen hataları gidereceğine dair kanıt vermiyor. Düşünme modunu açmak ayrı bir deney. Ham karşılaştırmanın yerel dosyası `.local/faz-6a/long/comparison.json`.
 
 ### Ek model çağrısı kullanmadan hata analizi
 
@@ -27,7 +27,7 @@ Kayıtlı Qwen yanıtlarında açıkça yazılan tek bir konu dışlamasının a
 - Böylece eski testte toplam eşleşme **732’den 901’e** çıktı. **%90,1**, hatalar gözlendikten sonra aynı veride yapılan tanı sonucudur. Yeni örnekler üzerindeki kaliteyi ölçmez. Konu koşulu bu yeniden değerlendirmede filtre olarak uygulanmadı.
 - Örneğin `arı ve böcek` için üretilen `arı OR böcek` ifadesini yanlış dışlamayı kaldırmak düzeltmiyor. Bu tür hatalar, AND/OR kapsamını yeniden yorumlamayı gerektiriyor.
 
-[Tanı ölçümünün ham özeti](.local/faz-6a/long/subject-exclusion-diagnostic.json)
+Tanı ölçümünün yerel özeti `.local/faz-6a/long/subject-exclusion-diagnostic.json`.
 
 ## 2. Daha büyük model seçenekleri ve yerel donanım
 

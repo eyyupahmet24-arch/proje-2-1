@@ -16,8 +16,8 @@ Gerçekleştirilen deneyler, sonuçlar, uygulama kararları ve açık kapsam [te
 | 5 · Ölçüm ve analiz | İlk deney tamamlandı | 333 Boole sorgusu ve 10 Türkçe aday senaryosu ölçüldü. Alternatif atlama aralıkları, ham CSV, Zipf ve Heaps grafikleri bekliyor. |
 | 6A · Türkçe metinden Boole sorgusu | Yerel model karşılaştırması tamamlandı | 1.000 uzun sorguda Python, Qwen ve Gemma ölçüldü. Konu dışlaması ve bağımsız doğal sorgu doğrulaması açık. |
 | 6B · BM25 puanlama ve sonuç listesi | Tamamlandı | BM25 ve 225 sorguluk Cranfield deneyi. Türkçe etiketli sıralama ölçümü açık. |
-| 7 · Web demo ve teslim | GitHub teslimi doğrulandı | Kaynak, rapor ve temiz klon demosu hazır. Web yayını açık. |
-| 8 · Masaüstü demo | Doğrulandı | Windows kurulumu, sorgu izi ve BM25 açıklaması. |
+| 7 · Web demo ve teslim | GitHub teslimi doğrulandı | Kaynak, rapor ve tek komutla başlayan temiz klon demosu hazır. Web yayını açık. |
+| 8 · Masaüstü demo | Doğrulandı | GitHub Releases üzerinden tam Windows kurulumu, sorgu izi ve BM25 açıklaması. |
 
 ## Faz 1 · Temel motor
 
@@ -90,11 +90,11 @@ Dondurulan Glasgow arşivi 1.400 İngilizce belge, 225 sorgu ve 1.837 ilgililik 
 | Aynı AND adayları, BM25 sırası | 0,01007 | 0,01134 | 216 | 0,09 |
 | Terim birleşimi, BM25 sırası | 0,30569 | 0,30167 | 0 | 976,94 |
 
-Terim birleşimi ve BM25 kolunda aday bulma p50/p95 değeri 2,05/4,21 ms, sıralama p50/p95 değeri 2,48/4,09 ms ölçüldü. Bu tek yerel koşu, 1.400 belgede tam sıralama yapar ve süreler dizinin açılışını ve sorgunun tokenizasyonunu kapsamaz. [Sorgu başına deney kayıtları](.local/faz-6b/cranfield-sonuclar.json)
+Terim birleşimi ve BM25 kolunda aday bulma p50/p95 değeri 2,05/4,21 ms, sıralama p50/p95 değeri 2,48/4,09 ms ölçüldü. Bu tek yerel koşu, 1.400 belgede tam sıralama yapar ve süreler dizinin açılışını ve sorgunun tokenizasyonunu kapsamaz. Yerel sorgu kayıtları `.local/faz-6b/cranfield-sonuclar.json` dosyasına üretilir. [Cranfield deney komutu](README.md#faz-6b--bm25-ile-sıralı-arama)
 
 ### Türkçe Vikipedi doğrulaması
 
-709.174 belgeli ve 89 parçalı VB dizininde `:bm25 güneş AND enerji AND NOT kömür` 1.216, `:metin güneş enerjisi` 12.125 aday döndürdü. İlk sorgunun sonuçlarında revizyon URL’si ve yalnızca `güneş` ile `enerji` puan katkısı yer aldı. `:bm25 NOT kömür` 706.926 adayı puansız Boole sonucu olarak döndürdü. 10.000 belgeli ayrı Vikipedi dizininin düz ve VB biçimlerinde dört sorgunun aday sayısı ve ilk 25 sonucu, BM25 puanları ve açıklamalarıyla birlikte eşleşti. Bu koşular Türkçe dizinde yürütme doğruluğunu sınar. Sıralama kalitesi için derecelendirilmiş Türkçe ilgililik verisi gerekir. [PowerShell deneme kaydı](.local/faz-6b/vikipedi-konsol.txt)
+709.174 belgeli ve 89 parçalı VB dizininde `:bm25 güneş AND enerji AND NOT kömür` 1.216, `:metin güneş enerjisi` 12.125 aday döndürdü. İlk sorgunun sonuçlarında revizyon URL’si ve yalnızca `güneş` ile `enerji` puan katkısı yer aldı. `:bm25 NOT kömür` 706.926 adayı puansız Boole sonucu olarak döndürdü. 10.000 belgeli ayrı Vikipedi dizininin düz ve VB biçimlerinde dört sorgunun aday sayısı ve ilk 25 sonucu, BM25 puanları ve açıklamalarıyla birlikte eşleşti. Bu koşular Türkçe dizinde yürütme doğruluğunu sınar. Sıralama kalitesi için derecelendirilmiş Türkçe ilgililik verisi gerekir. [PowerShell komutları](README.md#faz-6b--bm25-ile-sıralı-arama)
 
 ## Faz 7 · Web demo ve teknik teslim
 
@@ -107,6 +107,7 @@ Terim birleşimi ve BM25 kolunda aday bulma p50/p95 değeri 2,05/4,21 ms, sıral
 - **Arama.** Aynı yerel dizinde serbest metni, açık Boole sorgularını ve kurallarla yorumlanan Türkçe sorguları çalıştır. İlk 20, 50, 100 veya 200 sonucu başlık, özet, kaynak bilgisi ve varsa görselle kart olarak göster. Karttan yerel belgeyi ve kaynak revizyonu aç.
 - **Adım adım gözlemleme.** Sorgu dönüşümünü, gerçek küme işlemlerini, örnek ara DocID’leri, atlama noktalarını ve sıralama kuralını göster. Eşleşen bütün koleksiyon DocID’lerini sayfala. Seçilen kart için BM25 puanını, uzunluk düzeltmesini ve terim katkılarını sayısal değerleriyle göster.
 - **Windows kurulumu.** Türkçe kurulum sihirbazında dosya kopyalama ilerlemesini göster. İlk çalıştırma dahil her açılışta yerel dizin parçalarının yükleme ilerlemesini bildir.
+- **Kaynak demo.** Temiz klonda `python scripts/start-desktop.py` bağımlılıkları kurar, üç örnek belgeyi dizinler ve masaüstü penceresini açar. `güneş AND enerji` iki sonuç verir. [Kurulum ve örnek sorgular](README.md#masaüstü-demosu)
 - **Kabul testi.** İki sekmede aynı belgeler aynı sırada gelir. Boş ve hatalı sorgular görünür bir mesaj üretir. Salt `NOT` sorgusunda puansız DocID sırası kullanılır. Yerel metinler bağlantı olmadan açılır ve mevcut görseller arka planda yüklenir.
 
 ## Açık kapsam kararları

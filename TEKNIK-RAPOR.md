@@ -6,7 +6,7 @@
 |---|---|
 | 2409111047 | Eyyüp Ahmet Karakaya |
 
-[Herkese açık GitHub deposu](https://github.com/eyyupahmet24-arch/proje-2-1) · [Kurulum ve demo](README.md)
+[Herkese açık GitHub deposu](https://github.com/eyyupahmet24-arch/proje-2-1) · [Kurulum ve demo](README.md) · [Windows sürümü](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest)
 
 ## Amaç ve kapsam
 
@@ -34,8 +34,8 @@ Proje, Türkçe Vikipedi makalelerini yerelde dizinleyen, Boole ifadeleriyle ada
 | [5 · Ölçüm ve analiz](#faz-5--performans-ve-aday-kapsamı) | 333 Boole sorgusu ve 10 aday kapsamı senaryosu | Atlama aralığı taraması, Zipf/Heaps ve diğer sistem ölçümleri |
 | [6A · Türkçe sorgu](#faz-6a--türkçe-metinden-boole-sorgusu) | Kurallar, yerel modeller, kısmi bulut deneyi ve konsol doğrulaması | Bağımsız doğal sorgu ölçümü ve anlamsal konu filtresi |
 | [6B · BM25](#faz-6b--bm25-sıralaması) | Sıralayıcı, Cranfield ve Vikipedi uygulama doğrulaması | Etiketli Türkçe sıralama değerlendirmesi |
-| [7 · Teknik teslim](#faz-7--teknik-teslim-ve-web-planı) | Herkese açık GitHub deposu ve temiz klon doğrulaması | Planlanan web demosu |
-| [8 · Masaüstü demo](#faz-8--masaüstü-uygulaması-ve-kurulum) | Windows paketi, sorgu gözlemi ve arayüz testleri | |
+| [7 · Teknik teslim](#faz-7--teknik-teslim-ve-web-planı) | Herkese açık GitHub deposu, tek komutlu kaynak demosu ve otomatik testler | Planlanan web demosu |
+| [8 · Masaüstü demo](#faz-8--masaüstü-uygulaması-ve-kurulum) | GitHub Releases üzerinden Windows kurulumu, sorgu gözlemi ve arayüz testleri | |
 
 Sonuçlar proje sohbetlerinde kaydedilen denemeler, faz raporları, yerel ölçüm dosyaları ve kaynak koduyla karşılaştırıldı. Test adetleri ilgili geliştirme anında çalıştırılan otomatik test paketini gösterir. Sorgu ve liste çifti sayıları, bu paketlerin ve ayrı deney komutlarının içinde sınanan örnekleri gösterir.
 
@@ -254,7 +254,9 @@ Son kolda aday bulma p50/p95 2,05/4,21 ms, sıralama p50/p95 2,48/4,09 ms oldu. 
 
 İlk faz planı web araması, sorgu laboratuvarı ve canlı teslim öngörüyordu. Web yayını, web ve CLI arasında aday eşitliği ve başarısız sürüm geçişi senaryoları plan aşamasında kaldı. Sorgu gözlemi ve demo, Faz 8’de yerel masaüstü uygulamasıyla gerçekleştirildi.
 
-Teknik teslim için kaynak kod, `pyproject.toml`, README, örnek veri, teknik rapor ve otomatik testler herkese açık depoya kondu. Döküm, yerel dizin, model ağırlıkları, kurulum dosyaları, önbellek ve ortam ayarları yerel üretim kapsamındadır. Kimlik bilgisi kullanmadan GitHub’dan temiz klon alındı. Windows x64 ve Python 3.12 ile yeni sanal ortamda bağımlılıklar kuruldu, `pip check` geçti, 99 otomatik test başarılı oldu ve örnek CLI sorgusu D2’yi döndürdü. Temiz klondaki üç belgeli masaüstü demosunda iki eşleşme doğrulandı. [Klonlama, kurulum ve demo](README.md#klon-ve-kurulum)
+Teknik teslim için kaynak kod, `pyproject.toml`, README, örnek veri, teknik rapor ve otomatik testler herkese açık depoya kondu. Tam yerel dizin Windows sürüm varlığına eklendi. Ham döküm, model ağırlıkları, önbellek ve ortam ayarları kaynak depoya eklenmedi.
+
+Windows x64 ve Python 3.12 ile yeni sanal ortamda bağımlılıklar kuruldu, `pip check` geçti, 99 otomatik test başarılı oldu ve örnek CLI sorgusu D2’yi döndürdü. `python scripts/start-desktop.py` sanal ortamı ve üç belgeli dizini hazırlar, ardından Qt penceresini açar. Bu dizinde `güneş AND enerji` iki, `kömür` bir, `Erzincan` sıfır sonuç verir. [Klonlama, kurulum ve demo](README.md#klon-ve-kurulum)
 
 ## Faz 8 · Masaüstü uygulaması ve kurulum
 
@@ -269,9 +271,11 @@ Teknik teslim için kaynak kod, `pyproject.toml`, README, örnek veri, teknik ra
 
 Qt denemesinde karttan belge açma, görsel yükleme, son DocID sayfasına geçme ve 200. sonucun BM25 açıklamasını açma da kontrol edildi. `NOT kömür` artan koleksiyon DocID sırası gösterdi. Bulunmayan terim boş liste, eksik `güneş AND` ifadesi görünür bir hata üretti.
 
-**Karar.** Windows kurulumunda Python bağımlılıkları ve tam yerel dizin tek pakete alındı. Inno Setup kopyalama ilerlemesini, uygulama açılışı yüklenen dizin parça sayısını gösterir. Kaynak teslimi küçük bağımsız demoyla çalıştırılabilir. Kurulum dosyası ayrı üretilebilir. Bağlantısız çalıştırma için kart görselleri kapatılabilir. [Masaüstü ve paketleme adımları](README.md#faz-8--windows-masaüstü-uygulaması) · [Qt arayüzü](arama21/desktop.py) · [Sorgu izi](arama21/query_trace.py)
+**Karar.** Windows x64 kurulumunda Python bağımlılıkları ve il adı korumalı 709.174 belgeli yerel dizin tek pakete alındı. Inno Setup kopyalama ilerlemesini, uygulama açılışı yüklenen 89 dizin parçasının ilerlemesini gösterir. Kurulumun son ekranındaki açılış seçeneği varsayılan olarak işaretlidir. Kaynaktan açılan 3 belgeli demo, veri kapsamını pencerenin üst kısmında bildirir. [Windows kurulumu](README.md#windowsta-tam-sürümü-kur) · [Paketleme adımları](README.md#faz-8--windows-masaüstü-uygulaması) · [Qt arayüzü](arama21/desktop.py) · [Sorgu izi](arama21/query_trace.py)
 
 ## Tekrar üretim ve ölçümlerin yorumu
+
+2.1.0 teslimi hazırlanırken 99 otomatik test ve 225 sorgulu Cranfield deneyi tekrar çalıştırıldı. Cranfield’da terim birleşimi ve BM25, MAP 0,30569 ve nDCG@10 0,30167 verdi. 50.000 Vikipedi belgesindeki 333 sorguda u32, VB ve VB + Skip biçimleri bağımsız metin taramasıyla aynı DocID sonuçlarını üretti. Önceki yerel ve bulut model ölçümleri tarihsel deney kayıtlarıdır. Otomatik testler model yanıtlarının işlenmesini sınar.
 
 - **Algoritma doğruluğu:** `python -m unittest discover -s tests -v` ile otomatik paket çalışır. Düz ve sıkıştırılmış biçimlerde eşitliğin tek belge sayısı üzerinden değil, DocID dizileri üzerinden denetlendiği deney kodu depodadır. [Boole karşılaştırması](arama21/wiki_benchmark.py)
 - **Performans:** Döküm tarihini, dizin biçimini, parça düzenini ve tekrar sayısını sabitleyerek Faz 3 ve Faz 5 komutlarını çalıştırın. Tarihsel raporlarda adı geçen `.local/` JSON dosyaları bu komutların yerel çıktılarıdır. [Atlama ölçümü komutları](FAZ-3-DENEY-RAPORU.md#6-tekrar-çalıştırma)

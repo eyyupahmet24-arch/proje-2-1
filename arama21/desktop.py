@@ -97,6 +97,7 @@ class Desktop(QMainWindow):
         self.resize(1160, 825)
         self.setMinimumSize(820, 630)
         self.index = None
+        self.demo = False
         self.run = None
         self.readers = set()
         self.worker = ThreadPoolExecutor(max_workers=1)
@@ -269,7 +270,11 @@ class Desktop(QMainWindow):
                 self.empty_title.setText("Arama dizini açılamadı")
                 self.examples.hide()
             else:
-                self.collection.setText(f"Yerel dizin · {format_count(self.index.doc_count)} belge")
+                self.demo = self.index.manifest["build"].get("source") == "demo-wiki.xml.bz2"
+                name = "Demo dizini" if self.demo else "Yerel dizin"
+                self.collection.setText(f"{name} · {format_count(self.index.doc_count)} belge")
+                if self.demo:
+                    self.summary.setText("Bu demo yalnızca depodaki örnek belgelerde arar.")
                 self.submit_button.setEnabled(True)
             self.show()
             self.query.setFocus()
@@ -290,6 +295,8 @@ class Desktop(QMainWindow):
         total = self.run.ranked.count
         shown = len(self.run.documents)
         status = f"{format_count(total)} eşleşme · {shown} belge gösteriliyor" if total else "Eşleşen belge bulunamadı."
+        if not total and self.demo:
+            status = "Demo belgelerinde eşleşme yok. Örnek sorgu olarak güneş AND enerji yazabilirsin."
         self.summary.setText("\n".join((status, *self.run.notes)))
         self.empty_title.setText("Eşleşen belge bulunamadı")
         for cards in (self.results, self.observed_results):
@@ -334,14 +341,19 @@ class Desktop(QMainWindow):
         title = label(document.title, "pageTitle")
         title.setWordWrap(True)
         layout.addWidget(title)
-        if document.source_revision_id is not None:
-            layout.addWidget(label(f"Türkçe Vikipedi · Revizyon {document.source_revision_id}", "hint"))
+        source_url = wiki_source_url(document)
+        if source_url:
+            credit = "Türkçe Vikipedi katkıda bulunanları · Temizlenmiş metin · CC BY-SA 4.0"
+            if document.source_revision_id is not None:
+                credit += f" · Revizyon {document.source_revision_id}"
+            layout.addWidget(label(credit, "hint"))
         article = QPlainTextEdit(document.text or "Bu belgede dizinlenmiş metin yok.")
         article.setReadOnly(True)
         article.setObjectName("article")
         layout.addWidget(article, 1)
         actions = QHBoxLayout()
-        for caption, url in (("Vikipedi’de aç", wiki_source_url(document)),
+        for caption, url in (("Vikipedi’de aç", source_url),
+                             ("Metin lisansı", "https://creativecommons.org/licenses/by-sa/4.0/" if source_url else None),
                              ("Görsel kaynağı", self.thumbnails.source(document.source_page_id))):
             if url:
                 button = QPushButton(caption)
@@ -389,7 +401,7 @@ def main():
         with SegmentedIndex(args.index, skips=True) as index:
             run = search(index, "güneş AND enerji", "auto", 200)
             assert run.ranked.count == len(run.stats.trace.candidate_ids)
-            assert run.ranked.count and run.documents and run.documents[0][1].source_page_id
+            assert run.ranked.count and run.documents
             args.smoke_output.write_text(
                 f"{index.doc_count} belge, {run.ranked.count} eşleşme, {len(run.documents)} kart", encoding="utf-8",
             )
