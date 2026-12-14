@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dogal-01",
+    "family": "doğal-tür-dışlama",
+    "text": "Türkiye'deki memeli olmayan su canlılarını bul. Özellikle göl ve akarsularda yaşayan türler ilgimi çekiyor.",
+    "expected": "Türkiye AND (sucul OR balık OR amfibi OR kabuklu OR yumuşakça)",
+    "condition": "memeli olmayan"
+  },
+  {
+    "id": "dogal-02",
+    "family": "doğal-metin-dışlama",
+    "text": "Hem güneş hem rüzgâr enerjisini işleyen, metninde kömür kelimesi geçmeyen makaleler.",
+    "expected": "güneş AND rüzgâr AND enerji AND NOT kömür",
+    "condition": ""
+  },
+  {
+    "id": "dogal-03",
+    "family": "doğal-kapsam",
+    "text": "Ulaşım tarihini araştırıyorum. Her makalede sadece İstanbul değil, İzmir de yer alsın.",
+    "expected": "ulaşım AND tarih AND İstanbul AND İzmir",
+    "condition": ""
+  },
+  {
+    "id": "dogal-04",
+    "family": "doğal-konu-dışlama",
+    "text": "Alman edebiyatı üzerine belgelere bakıyorum, Goethe hariç. Schiller veya Heine olsa iyi olur.",
+    "expected": "Alman AND edebiyat",
+    "condition": "Goethe hariç"
+  },
+  {
+    "id": "dogal-05",
+    "family": "doğal-konu-dışlama",
+    "text": "Kedigiller üzerine bir okuma listesi hazırlıyorum. Aslan hariç, diğerlerinin makalelerini getir.",
+    "expected": "kedigiller",
+    "condition": "Aslan hariç"
+  },
+  {
+    "id": "dogal-06",
+    "family": "doğal-kapsam",
+    "text": "Bursa'yı anlatan makalelerden ulaşım ya da sanayi konusuna değinenleri istiyorum. Bir rapora kaynak ekleyeceğim.",
+    "expected": "Bursa AND (ulaşım OR sanayi)",
+    "condition": ""
+  },
+  {
+    "id": "dogal-07",
+    "family": "doğal-kapsam",
+    "text": "İki grup kaynak işime yarar. Ya arı ve polen birlikte geçsin ya da karınca ve koloni birlikte geçsin.",
+    "expected": "(arı AND polen) OR (karınca AND koloni)",
+    "condition": ""
+  },
+  {
+    "id": "dogal-08",
+    "family": "doğal-metin-dışlama",
+    "text": "Roman ve edebiyat birlikte geçsin. Metninde şiir sözcüğü geçmeyen makaleleri kullanacağım.",
+    "expected": "roman AND edebiyat AND NOT şiir",
+    "condition": ""
+  }
+]

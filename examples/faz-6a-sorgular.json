@@ -1,0 +1,14 @@
+[
+  {"text":"Türkiye'deki memeli olmayan su canlıları","split":"demonstration","expected":"Türkiye AND (sucul OR balık OR amfibi OR kabuklu OR yumuşakça)","unapplied":true},
+  {"text":"Almanya veya Türkiye","split":"pilot","expected":"almanya OR Türkiye","unapplied":false},
+  {"text":"rüzgâr ve türbin veya güneş ve panel","split":"pilot","expected":"(rüzgâr AND türbin) OR (güneş AND panel)","unapplied":false},
+  {"text":"Mars ya da Venüs hakkında bilgi","split":"pilot","expected":"mars OR venüs","unapplied":false},
+  {"text":"İzmir ve tarih","split":"pilot","expected":"izmir AND tarih","unapplied":false},
+  {"text":"Metninde biyoloji sözcüğü geçmeyen fizik makaleleri","split":"pilot","expected":"fizik AND NOT biyoloji","unapplied":false},
+  {"text":"İçeriğinde petrol kelimesi geçmeyen güneş enerjisi belgeler","split":"pilot","expected":"güneş AND enerjisi AND NOT petrol","unapplied":false},
+  {"text":"Sadece fizik değil, kimya da","split":"pilot","expected":"fizik AND kimya","unapplied":false},
+  {"text":"Kömür hariç enerji kaynakları","split":"pilot","expected":"enerji AND kaynakları","unapplied":true},
+  {"text":"Python dışında programlama dilleri","split":"pilot","expected":"programlama AND dilleri","unapplied":true},
+  {"text":"Türkiye’deki deprem araştırma","split":"pilot","expected":"Türkiye AND deprem AND araştırma","unapplied":false},
+  {"text":"Güneş veya rüzgâr enerjisi","split":"pilot","expected":"(güneş OR rüzgâr) AND enerjisi","unapplied":false}
+]

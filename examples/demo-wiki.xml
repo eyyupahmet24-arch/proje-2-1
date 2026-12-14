@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/">
+  <page>
+    <title>Güneş enerjisi</title><ns>0</ns>
+    <revision><text>Güneş enerji kaynağıdır. [[Fotovoltaik]] hücreler ışığı elektriğe dönüştürür.</text></revision>
+  </page>
+  <page>
+    <title>Güneş kolektörü</title><ns>0</ns>
+    <revision><text>Güneş ve enerji uygulamalarında kolektör suyu ısıtır.</text></revision>
+  </page>
+  <page>
+    <title>Kömür</title><ns>0</ns>
+    <revision><text>Kömür fosil yakıttır ve enerji üretiminde kullanılır.</text></revision>
+  </page>
+</mediawiki>

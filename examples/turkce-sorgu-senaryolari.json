@@ -1,0 +1,82 @@
+[
+  {
+    "id": "gunes",
+    "request": "Güneş panelleri güneş enerjisini elektriğe nasıl dönüştürür?",
+    "baseline": "güneş AND enerji AND elektrik",
+    "expanded": "((güneş AND (enerji OR enerjisi OR elektriğe)) OR fotovoltaik) AND (panel OR paneli OR pil OR pili OR elektrik OR fotovoltaik OR santral)",
+    "phrases": ["güneş enerjisi", "güneş paneli", "güneş pili"],
+    "anchors": ["Güneş enerjisi", "Güneş paneli", "Güneş pili", "Fotovoltaik", "Güneş enerjisi santrali"]
+  },
+  {
+    "id": "deprem",
+    "request": "1999 depreminde İzmit ve Düzce'de ne oldu, bunlar ayrı depremler miydi?",
+    "baseline": "1999 AND deprem AND izmit AND düzce",
+    "expanded": "1999 AND (deprem OR depremi OR depreminde) AND (izmit OR gölcük OR marmara OR düzce)",
+    "phrases": ["gölcük depremi", "düzce depremi", "marmara depremi"],
+    "anchors": ["1999 Gölcük depremi", "1999 Düzce depremi"]
+  },
+  {
+    "id": "kuantum",
+    "request": "Kuantum bilgisayar ile klasik bilgisayar arasındaki fark nedir, kübit ne işe yarar?",
+    "baseline": "kuantum AND bilgisayar AND kübit",
+    "expanded": "(kuantum AND (bilgisayar OR bilgisayarı OR hesaplama OR hesaplamada)) OR kübit OR qubit",
+    "phrases": ["kuantum bilgisayar", "kuantum hesaplama", "kuantum biti"],
+    "anchors": ["Kuantum bilgisayarı", "Kuantum bilgisayar", "Kübit", "Kuantum algoritması"]
+  },
+  {
+    "id": "iklim",
+    "request": "Sera gazlarının küresel ısınmaya ve iklim değişikliğine etkisi nedir?",
+    "baseline": "sera AND iklim AND ısınma",
+    "expanded": "(sera AND (gaz OR gazı OR gazları OR etkisi)) OR (küresel AND (ısınma OR ısınmaya)) OR (iklim AND (değişikliği OR değişikliğine))",
+    "phrases": ["sera etkisi", "sera gazı", "küresel ısınma", "iklim değişikliği"],
+    "anchors": ["Sera etkisi", "Sera gazı", "Küresel ısınma", "İklim değişikliği"]
+  },
+  {
+    "id": "darwin",
+    "request": "Darwin'in doğal seçilim kuramını ve evrimdeki rolünü anlatan kaynaklar hangileri?",
+    "baseline": "darwin AND doğal AND seçilim",
+    "expanded": "(doğal AND (seçilim OR seçilimde OR seleksiyon)) OR (darwin AND (evrim OR evrimde OR türlerin))",
+    "phrases": ["doğal seçilim", "türlerin kökeni", "charles darwin"],
+    "anchors": ["Doğal seçilim", "Charles Darwin", "Türlerin Kökeni"]
+  },
+  {
+    "id": "istanbul",
+    "request": "İstanbul'un fethinde Bizans kuşatması ve Fatih Sultan Mehmed'in rolü neydi?",
+    "baseline": "istanbul AND fetih AND bizans AND kuşatma",
+    "expanded": "(istanbul AND (fetih OR fethi OR kuşatma OR kuşatması)) OR (mehmed AND (bizans OR fatih))",
+    "phrases": ["istanbul'un fethi", "istanbul kuşatması", "fatih sultan mehmed"],
+    "anchors": ["İstanbul'un Fethi", "İstanbul'un fethi", "II. Mehmed"]
+  },
+  {
+    "id": "opera",
+    "request": "Mozart'ın Sihirli Flüt ve Don Giovanni operaları hakkında bilgi arıyorum.",
+    "baseline": "mozart AND opera AND flüt AND giovanni",
+    "expanded": "(mozart AND (opera OR operaları)) OR (sihirli AND flüt) OR (don AND giovanni)",
+    "phrases": ["sihirli flüt", "don giovanni", "wolfgang amadeus mozart"],
+    "anchors": ["Sihirli Flüt", "Don Giovanni", "Wolfgang Amadeus Mozart"]
+  },
+  {
+    "id": "ucus",
+    "request": "Wright kardeşlerin ilk motorlu uçuşu ve kullandıkları uçak neydi?",
+    "baseline": "wright AND motorlu AND uçuş",
+    "expanded": "(wright AND (kardeşler OR kardeşlerin OR uçak OR uçuş OR flyer)) OR (wright AND motorlu)",
+    "phrases": ["wright kardeşler", "wright flyer", "motorlu uçuş"],
+    "anchors": ["Wright kardeşler", "Wright Flyer"]
+  },
+  {
+    "id": "gezegen",
+    "request": "Mars'ın Phobos ve Deimos uyduları nasıl keşfedildi?",
+    "baseline": "mars AND phobos AND deimos",
+    "expanded": "phobos OR deimos OR (mars AND (uydu OR uyduları))",
+    "phrases": ["mars'ın uyduları", "mars uyduları", "phobos", "deimos"],
+    "anchors": ["Phobos (uydu)", "Deimos (uydu)", "Mars'ın uyduları"]
+  },
+  {
+    "id": "kedi",
+    "request": "Ev kedilerinin davranışları ve beslenmesi hakkında, büyük kediler dışındaki kaynakları bul.",
+    "baseline": "kedi AND davranış AND beslenme AND NOT aslan",
+    "expanded": "(kedi OR kedilerinin OR kedisi) AND (davranış OR davranışları OR beslenme OR beslenmesi OR evcil) AND NOT (aslan AND kaplan)",
+    "phrases": ["ev kedisi", "kedi davranışı", "kedi maması"],
+    "anchors": ["Kedi", "Kedi davranışı", "Kedi maması"]
+  }
+]
