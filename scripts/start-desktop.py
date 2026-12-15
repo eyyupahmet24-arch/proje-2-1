@@ -1,17 +1,30 @@
-"""Install the source demo in a virtual environment and open the desktop app."""
+"""Set up the source checkout and open the desktop app."""
 
 import argparse
 import bz2
 import hashlib
+from http.client import HTTPException
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 import venv
+from zipfile import BadZipFile, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+INDEX_RELEASE = "v2.1.0"
+INDEX_URL = (
+    "https://github.com/eyyupahmet24-arch/proje-2-1/releases/download/"
+    f"{INDEX_RELEASE}/Arama21-Turkce-Vikipedi-Dizini.zip"
+)
+INDEX_BYTES = 878_448_327
+INDEX_SHA256 = "b39620f2ed22044dcb56259184d540b6f114e7de281a7a8d8350d6015b66cab9"
+INDEX_DOCUMENTS = 709_174
+INDEX_SHARDS = 89
 
 
 def prepare_python():
@@ -59,9 +72,59 @@ def prepare_demo(python):
     return index
 
 
+def download_index(archive):
+    print("Tam Türkçe Vikipedi dizini GitHub’dan indiriliyor (yaklaşık 880 MB)…", flush=True)
+    digest = hashlib.sha256()
+    downloaded = 0
+    last_progress = 0
+    with urlopen(INDEX_URL, timeout=60) as response, archive.open("wb") as output:
+        while chunk := response.read(1024 * 1024):
+            downloaded += len(chunk)
+            if downloaded > INDEX_BYTES:
+                raise ValueError("İndirilen dizin arşivi beklenen boyuttan büyük.")
+            digest.update(chunk)
+            output.write(chunk)
+            progress = downloaded * 10 // INDEX_BYTES
+            if progress > last_progress:
+                print(f"İndirme %{progress * 10}", flush=True)
+                last_progress = progress
+    if downloaded != INDEX_BYTES or digest.hexdigest() != INDEX_SHA256:
+        raise ValueError("İndirilen dizin arşivi boyut veya SHA-256 doğrulamasını geçemedi.")
+
+
+def prepare_full_index():
+    cache = ROOT / ".local/desktop-full"
+    destination = cache / f"{INDEX_RELEASE}-{INDEX_SHA256[:12]}"
+    index = destination / "full-index"
+    if (index / "collection.json").is_file():
+        return index
+
+    cache.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=cache) as work:
+        archive = Path(work) / "index.zip"
+        download_index(archive)
+        print("Doğrulanan arşiv açılıyor…", flush=True)
+        staged = Path(work) / "ready"
+        with ZipFile(archive) as bundle:
+            bundle.extractall(staged)
+        manifest = json.loads((staged / "full-index/collection.json").read_bytes())
+        if (manifest.get("format") != "arama21-segments"
+                or manifest.get("counts", {}).get("main_articles") != INDEX_DOCUMENTS
+                or len(manifest.get("shards", [])) != INDEX_SHARDS):
+            raise ValueError("Arşivde beklenen tam Türkçe Vikipedi dizini bulunamadı.")
+        try:
+            staged.rename(destination)
+        except OSError:
+            if not (index / "collection.json").is_file():
+                raise
+    return index
+
+
 def main():
     parser = argparse.ArgumentParser(description="Arama 2.1 masaüstü uygulamasını kaynaktan aç.")
-    parser.add_argument("--index", type=Path, help="Örnek veri yerine hazır Vikipedi dizinini aç")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--demo", action="store_true", help="Depodaki üç örnek makaleyi aç")
+    mode.add_argument("--index", type=Path, help="Belirtilen hazır Vikipedi dizinini aç")
     args = parser.parse_args()
     if sys.version_info < (3, 11):
         parser.error("Python 3.11 veya üstü gerekiyor.")
@@ -70,14 +133,21 @@ def main():
 
     try:
         python = prepare_python()
-        index = args.index.resolve() if args.index is not None else prepare_demo(python)
+        if args.index is not None:
+            index = args.index.resolve()
+        elif args.demo:
+            index = prepare_demo(python)
+        else:
+            index = prepare_full_index()
         print("Arama 2.1 açılıyor…", flush=True)
         return subprocess.run(
             [str(python), "-X", "utf8", "-m", "arama21.desktop", "--index", str(index), "--no-images"],
             cwd=ROOT,
         ).returncode
-    except (OSError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Masaüstü demosu hazırlanamadı. {error}\n")
+    except (OSError, HTTPException, ValueError, BadZipFile, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Arama 2.1 açılamadı. {error}\n")
+    except KeyboardInterrupt:
+        parser.exit(130, "Arama 2.1 işlemi iptal edildi.\n")
 
 
 if __name__ == "__main__":

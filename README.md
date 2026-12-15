@@ -4,6 +4,18 @@ Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüst�
 
 [Akademik teknik raporu PDF olarak aç](output/pdf/Arama21-Teknik-Proje-Raporu.pdf)
 
+## Klon ve kurulum
+
+Git, Python 3.11 veya üstü ve grafik masaüstü oturumu gerekir. Depoyu ilk kez alıyorsan `git clone https://github.com/eyyupahmet24-arch/proje-2-1.git` komutuyla klonla ve `proje-2-1` klasörüne gir.
+
+```powershell
+python scripts/start-desktop.py
+```
+
+Bu komut sanal ortamı kurar, **709.174 belgeli tam Türkçe Vikipedi dizinini** GitHub’dan indirip SHA-256 özetini doğrular, ZIP’i açar ve masaüstü uygulamasını başlatır. İlk çalıştırma internet bağlantısı ve yaklaşık 3 GB boş disk alanı gerektirir. Dizin indirmesi yaklaşık 880 MB. API anahtarı gerekmez.
+
+Sonraki açılışlarda aynı komut hazır dizini kullanır ve arama çevrimdışı çalışır. Sağ üstte **Yerel dizin · 709.174 belge** göründüğünde `Erzincan` veya `güneş AND enerji` sorgusunu dene. Linux ve macOS’ta aynı komutu `python3` ile çalıştır.
+
 ## Windows’ta tam sürümü kur
 
 1. [Arama21-Kurulum.exe dosyasını indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Kurulum.exe) ve Windows x64 üzerinde çalıştır. İndirme yaklaşık 890 MB.
@@ -12,21 +24,9 @@ Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüst�
 
 Windows paketi Python çalışma zamanını ve 1 Kasım 2026 tarihli tam Türkçe Vikipedi dizinini içerir. Arama ve belge okuma ilk açılış dahil çevrimdışı çalışır. Kart görselleri bağlantı gerektirir. [Sürüm ve SHA-256 bilgisi](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest) · [Veri kaynağı ve lisanslar](DAGITIM-NOTLARI.md)
 
-## Klon ve kurulum
-
-Git, Python 3.11 veya üstü ve grafik masaüstü oturumu gerekir. İlk çalıştırmada bağımlılıklar internetten kurulur. API anahtarı gerekmez.
-
-```powershell
-git clone https://github.com/eyyupahmet24-arch/proje-2-1.git
-cd proje-2-1
-python scripts/start-desktop.py
-```
-
-Son komut sanal ortamı kurar, örnek arama dizinini hazırlar ve masaüstü penceresini otomatik açar. Daha sonra aynı komutla tekrar açabilirsin. Linux veya macOS üzerinde `python3 scripts/start-desktop.py` kullan. Teslim denemesi Windows x64 ve Python 3.12 ile yapıldı.
-
 ## Masaüstü demosu
 
-Kaynak demo, **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı üç örnek makaleyi açar. Uygulamanın sağ üstünde **Demo dizini · 3 belge** yazar.
+Küçük demoyu açmak için `python scripts/start-desktop.py --demo` çalıştır. Demo **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı üç örnek makaleyi içerir. Uygulamanın sağ üstünde **Demo dizini · 3 belge** yazar.
 
 | Örnek sorgu | Beklenen sonuç |
 |---|---|
@@ -36,7 +36,7 @@ Kaynak demo, **Güneş enerjisi**, **Güneş kolektörü** ve **Kömür** adlı 
 
 **Adım adım gözlemleme** sekmesinde Boole işlemlerini, aday belge kimliklerini ve BM25 puan katkılarını inceleyebilirsin. Bir sonuç kartı belgeyi açar.
 
-## Tam dizini kaynak kodla kullan
+## Hazır bir yerel dizini kullan
 
 Windows paketini varsayılan konuma kurduysan klonladığın depodaki kaynak kodu paketin kendi verisiyle açabilirsin. PowerShell’de depo klasöründen çalıştır.
 
@@ -44,18 +44,11 @@ Windows paketini varsayılan konuma kurduysan klonladığın depodaki kaynak kod
 python scripts/start-desktop.py --index "$env:LOCALAPPDATA/Programs/Arama21/_internal/data"
 ```
 
-Windows paketi kurmadan kullanmak için [709.174 belgeli hazır arama dizinini indir](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Turkce-Vikipedi-Dizini.zip). Bu ZIP aynı 89 parçalı arama dizinini içerir. Dosyayı depo klasörüne kaydet ve PowerShell’de şu komutları çalıştır.
-
-```powershell
-Expand-Archive -LiteralPath .\Arama21-Turkce-Vikipedi-Dizini.zip -DestinationPath .local/wiki-release
-python scripts/start-desktop.py --index .local/wiki-release/full-index
-```
-
-Linux ve macOS’ta ZIP’i açtıktan sonra `python3 scripts/start-desktop.py --index <full-index-klasörü>` kullan. `--index` yolunu, içinde `collection.json` bulunan klasöre ver. Dizin hazır olduğu için veri aktarımı veya yeniden dizinleme gerekmez. Ham Vikipedi dökümünden aynı veri hattını yürütmek için [yerel aktarım adımlarına](#türkçe-wikipedia--yerel-aktarım) bak.
+`--index` yolunu, içinde `collection.json` bulunan klasöre ver. [Tam dizin ZIP’i](https://github.com/eyyupahmet24-arch/proje-2-1/releases/download/v2.1.0/Arama21-Turkce-Vikipedi-Dizini.zip) 89 dizin parçasını içerir. Ham Vikipedi dökümünden aynı veri hattını yürütmek için [yerel aktarım adımlarına](#türkçe-wikipedia--yerel-aktarım) bak.
 
 ## Komut satırı ve testler
 
-Masaüstü demosu açıldıktan sonra aşağıdaki komutları yeni bir PowerShell penceresinde depo klasöründen çalıştırabilirsin.
+Masaüstü uygulaması açıldıktan sonra aşağıdaki komutları yeni bir PowerShell penceresinde depo klasöründen çalıştırabilirsin.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check

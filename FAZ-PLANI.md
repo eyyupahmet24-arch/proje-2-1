@@ -107,7 +107,7 @@ Terim birleşimi ve BM25 kolunda aday bulma p50/p95 değeri 2,05/4,21 ms, sıral
 - **Arama.** Aynı yerel dizinde serbest metni, açık Boole sorgularını ve kurallarla yorumlanan Türkçe sorguları çalıştır. İlk 20, 50, 100 veya 200 sonucu başlık, özet, kaynak bilgisi ve varsa görselle kart olarak göster. Karttan yerel belgeyi ve kaynak revizyonu aç.
 - **Adım adım gözlemleme.** Sorgu dönüşümünü, gerçek küme işlemlerini, örnek ara DocID’leri, atlama noktalarını ve sıralama kuralını göster. Eşleşen bütün koleksiyon DocID’lerini sayfala. Seçilen kart için BM25 puanını, uzunluk düzeltmesini ve terim katkılarını sayısal değerleriyle göster.
 - **Windows kurulumu.** Türkçe kurulum sihirbazında dosya kopyalama ilerlemesini göster. İlk çalıştırma dahil her açılışta yerel dizin parçalarının yükleme ilerlemesini bildir.
-- **Kaynak demo.** Temiz klonda `python scripts/start-desktop.py` bağımlılıkları kurar, üç örnek belgeyi dizinler ve masaüstü penceresini açar. `güneş AND enerji` iki sonuç verir. [Kurulum ve örnek sorgular](README.md#masaüstü-demosu)
+- **Kaynaktan açılış.** `python scripts/start-desktop.py` bağımlılıkları kurar, 709.174 belgeli dizini GitHub’dan indirip doğrular ve masaüstü penceresini açar. `--demo` üç örnek belgeyi açar ve `güneş AND enerji` sorgusu iki sonuç verir. [Kurulum ve örnek sorgular](README.md#klon-ve-kurulum)
 - **Kabul testi.** İki sekmede aynı belgeler aynı sırada gelir. Boş ve hatalı sorgular görünür bir mesaj üretir. Salt `NOT` sorgusunda puansız DocID sırası kullanılır. Yerel metinler bağlantı olmadan açılır ve mevcut görseller arka planda yüklenir.
 
 ## Açık kapsam kararları

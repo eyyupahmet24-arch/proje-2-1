@@ -256,7 +256,7 @@ Son kolda aday bulma p50/p95 2,05/4,21 ms, sıralama p50/p95 2,48/4,09 ms oldu. 
 
 Teknik teslim için kaynak kod, `pyproject.toml`, README, örnek veri, teknik rapor ve otomatik testler herkese açık depoya kondu. Tam yerel dizin Windows sürüm varlığına eklendi. Ham döküm, model ağırlıkları, önbellek ve ortam ayarları kaynak depoya eklenmedi.
 
-Windows x64 ve Python 3.12 ile yeni sanal ortamda bağımlılıklar kuruldu, `pip check` geçti, 99 otomatik test başarılı oldu ve örnek CLI sorgusu D2’yi döndürdü. `python scripts/start-desktop.py` sanal ortamı ve üç belgeli dizini hazırlar, ardından Qt penceresini açar. Bu dizinde `güneş AND enerji` iki, `kömür` bir, `Erzincan` sıfır sonuç verir. [Klonlama, kurulum ve demo](README.md#klon-ve-kurulum)
+Windows x64 ve Python 3.12 ile yeni sanal ortamda bağımlılıklar kuruldu, `pip check` geçti, 99 otomatik test başarılı oldu ve örnek CLI sorgusu D2’yi döndürdü. Güncel başlatıcı olan `python scripts/start-desktop.py`, yayımlanan 709.174 belgeli dizini indirip doğrular, ardından Qt penceresini açar. `--demo` üç örnek belgeyi açar. Bu dizinde `güneş AND enerji` iki, `kömür` bir, `Erzincan` sıfır sonuç verir. [Klonlama, kurulum ve demo](README.md#klon-ve-kurulum)
 
 ## Faz 8 · Masaüstü uygulaması ve kurulum
 

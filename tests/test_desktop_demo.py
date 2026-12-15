@@ -1,18 +1,25 @@
+import hashlib
+from io import BytesIO
+import json
 import runpy
 import shutil
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 from arama21.wiki import SegmentedIndex
 
 
+START_DESKTOP = Path(__file__).resolve().parents[1] / "scripts/start-desktop.py"
+
+
 class DesktopDemoTests(unittest.TestCase):
     def test_builds_searchable_demo_once(self):
-        repository = Path(__file__).resolve().parents[1]
-        script = runpy.run_path(str(repository / "scripts/start-desktop.py"))
+        repository = START_DESKTOP.parents[1]
+        script = runpy.run_path(str(START_DESKTOP))
         prepare_demo = script["prepare_demo"]
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -27,3 +34,36 @@ class DesktopDemoTests(unittest.TestCase):
                 self.assertEqual(index.search("güneş AND enerji"), [1, 2])
                 self.assertEqual(index.search("kömür"), [3])
                 self.assertEqual(index.search("Erzincan"), [])
+
+
+class DesktopFullIndexTests(unittest.TestCase):
+    def test_retries_after_corrupt_download_and_reuses_valid_index(self):
+        prepare_full_index = runpy.run_path(str(START_DESKTOP))["prepare_full_index"]
+        manifest = {
+            "format": "arama21-segments",
+            "counts": {"main_articles": 709_174},
+            "shards": [{"name": f"part-{number:05}"} for number in range(89)],
+        }
+        stream = BytesIO()
+        with ZipFile(stream, "w") as archive:
+            archive.writestr("full-index/collection.json", json.dumps(manifest))
+        archive_bytes = stream.getvalue()
+        bad_bytes = archive_bytes[:-1] + bytes([archive_bytes[-1] ^ 1])
+        open_download = Mock(side_effect=[BytesIO(bad_bytes), BytesIO(archive_bytes)])
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            overrides = {
+                "ROOT": root,
+                "INDEX_BYTES": len(archive_bytes),
+                "INDEX_SHA256": hashlib.sha256(archive_bytes).hexdigest(),
+                "urlopen": open_download,
+            }
+            with patch.dict(prepare_full_index.__globals__, overrides):
+                with self.assertRaisesRegex(ValueError, "SHA-256"):
+                    prepare_full_index()
+                self.assertEqual(list((root / ".local/desktop-full").iterdir()), [])
+                index = prepare_full_index()
+                self.assertEqual(json.loads((index / "collection.json").read_bytes()), manifest)
+                self.assertEqual(prepare_full_index(), index)
+                self.assertEqual(open_download.call_count, 2)
