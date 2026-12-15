@@ -37,6 +37,25 @@ class DesktopDemoTests(unittest.TestCase):
 
 
 class DesktopFullIndexTests(unittest.TestCase):
+    def test_launch_enables_card_images_for_real_indexes(self):
+        launch = runpy.run_path(str(START_DESKTOP))["main"]
+        with TemporaryDirectory() as directory:
+            index = Path(directory).resolve()
+            (index / "collection.json").write_text("{}", encoding="utf-8")
+            overrides = {
+                "prepare_python": Mock(return_value=Path(sys.executable)),
+                "prepare_demo": Mock(return_value=index),
+                "prepare_full_index": Mock(return_value=index),
+            }
+            with patch.dict(launch.__globals__, overrides), patch("subprocess.run") as run:
+                run.return_value.returncode = 0
+                for options, images in (([], True), (["--index", str(index)], True), (["--demo"], False)):
+                    with self.subTest(options=options), patch.object(sys, "argv", [str(START_DESKTOP), *options]):
+                        self.assertEqual(launch(), 0)
+                        command = run.call_args.args[0]
+                        self.assertIn(str(index), command)
+                        self.assertEqual("--no-images" not in command, images)
+
     def test_retries_after_corrupt_download_and_reuses_valid_index(self):
         prepare_full_index = runpy.run_path(str(START_DESKTOP))["prepare_full_index"]
         manifest = {

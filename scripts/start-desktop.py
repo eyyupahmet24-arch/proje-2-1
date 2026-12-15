@@ -162,11 +162,11 @@ def main():
             index = prepare_demo(python)
         else:
             index = prepare_full_index()
+        command = [str(python), "-X", "utf8", "-m", "arama21.desktop", "--index", str(index)]
+        if args.demo:
+            command.append("--no-images")
         print("Arama 2.1 açılıyor…", flush=True)
-        return subprocess.run(
-            [str(python), "-X", "utf8", "-m", "arama21.desktop", "--index", str(index), "--no-images"],
-            cwd=ROOT,
-        ).returncode
+        return subprocess.run(command, cwd=ROOT).returncode
     except (OSError, HTTPException, ValueError, BadZipFile, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Arama 2.1 açılamadı. {error}\n")
     except KeyboardInterrupt:

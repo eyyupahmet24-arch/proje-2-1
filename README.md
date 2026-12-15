@@ -14,7 +14,7 @@ python scripts/start-desktop.py
 
 Bu komut sanal ortamı kurar, **709.174 belgeli tam Türkçe Vikipedi dizinini** GitHub’dan indirip SHA-256 özetini doğrular, ZIP’i açar ve masaüstü uygulamasını başlatır. İlk çalıştırma internet bağlantısı ve yaklaşık 3 GB boş disk alanı gerektirir. Dizin indirmesi yaklaşık 880 MB. API anahtarı gerekmez.
 
-Sonraki açılışlarda aynı komut hazır dizini kullanır ve arama çevrimdışı çalışır. Sağ üstte **Yerel dizin · 709.174 belge** göründüğünde `Erzincan` veya `güneş AND enerji` sorgusunu dene. Linux ve macOS’ta aynı komutu `python3` ile çalıştır.
+Sonraki açılışlarda aynı komut hazır dizini kullanır ve arama çevrimdışı çalışır. Sağ üstte **Yerel dizin · 709.174 belge** göründüğünde `Erzincan` veya `güneş AND enerji` sorgusunu dene. İnternet bağlantısı varsa Vikipedi’de uygun görsel bulunan belgelerin kartlarında solda küçük bir önizleme görünür. Linux ve macOS’ta aynı komutu `python3` ile çalıştır.
 
 ## Windows’ta tam sürümü kur
 
