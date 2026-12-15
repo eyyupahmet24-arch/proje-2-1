@@ -49,7 +49,11 @@ class DesktopFullIndexTests(unittest.TestCase):
             archive.writestr("full-index/collection.json", json.dumps(manifest))
         archive_bytes = stream.getvalue()
         bad_bytes = archive_bytes[:-1] + bytes([archive_bytes[-1] ^ 1])
-        open_download = Mock(side_effect=[BytesIO(bad_bytes), BytesIO(archive_bytes)])
+        responses = [BytesIO(bad_bytes), BytesIO(archive_bytes)]
+        for response in responses:
+            response.status = 206
+            response.headers = {"Content-Range": f"bytes 0-{len(archive_bytes) - 1}/{len(archive_bytes)}"}
+        open_download = Mock(side_effect=[TimeoutError(), *responses])
 
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -66,4 +70,4 @@ class DesktopFullIndexTests(unittest.TestCase):
                 index = prepare_full_index()
                 self.assertEqual(json.loads((index / "collection.json").read_bytes()), manifest)
                 self.assertEqual(prepare_full_index(), index)
-                self.assertEqual(open_download.call_count, 2)
+                self.assertEqual(open_download.call_count, 3)

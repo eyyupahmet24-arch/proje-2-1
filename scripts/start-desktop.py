@@ -2,6 +2,7 @@
 
 import argparse
 import bz2
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from http.client import HTTPException
 import json
@@ -10,7 +11,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 import venv
 from zipfile import BadZipFile, ZipFile
 
@@ -25,6 +26,8 @@ INDEX_BYTES = 878_448_327
 INDEX_SHA256 = "b39620f2ed22044dcb56259184d540b6f114e7de281a7a8d8350d6015b66cab9"
 INDEX_DOCUMENTS = 709_174
 INDEX_SHARDS = 89
+DOWNLOAD_CHUNK = 32 * 1024 * 1024
+DOWNLOAD_WORKERS = 4
 
 
 def prepare_python():
@@ -72,24 +75,44 @@ def prepare_demo(python):
     return index
 
 
+def read_index_range(start):
+    end = min(start + DOWNLOAD_CHUNK, INDEX_BYTES) - 1
+    length = end - start + 1
+    request = Request(INDEX_URL, headers={"Range": f"bytes={start}-{end}"})
+    expected = f"bytes {start}-{end}/{INDEX_BYTES}"
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=45) as response:
+                if response.status != 206 or response.headers.get("Content-Range") != expected:
+                    raise OSError("GitHub istenen dosya aralığını döndürmedi.")
+                chunk = response.read(length + 1)
+                if len(chunk) != length:
+                    raise OSError("GitHub’dan gelen dosya parçası eksik.")
+                return chunk
+        except (OSError, HTTPException) as error:
+            if attempt == 2:
+                raise OSError(f"GitHub’dan veri indirilemedi. {error}") from error
+
+
 def download_index(archive):
     print("Tam Türkçe Vikipedi dizini GitHub’dan indiriliyor (yaklaşık 880 MB)…", flush=True)
     digest = hashlib.sha256()
     downloaded = 0
     last_progress = 0
-    with urlopen(INDEX_URL, timeout=60) as response, archive.open("wb") as output:
-        while chunk := response.read(1024 * 1024):
-            downloaded += len(chunk)
-            if downloaded > INDEX_BYTES:
-                raise ValueError("İndirilen dizin arşivi beklenen boyuttan büyük.")
-            digest.update(chunk)
-            output.write(chunk)
-            progress = downloaded * 10 // INDEX_BYTES
-            if progress > last_progress:
-                print(f"İndirme %{progress * 10}", flush=True)
-                last_progress = progress
-    if downloaded != INDEX_BYTES or digest.hexdigest() != INDEX_SHA256:
-        raise ValueError("İndirilen dizin arşivi boyut veya SHA-256 doğrulamasını geçemedi.")
+    batch_size = DOWNLOAD_CHUNK * DOWNLOAD_WORKERS
+    with archive.open("wb") as output, ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as pool:
+        for start in range(0, INDEX_BYTES, batch_size):
+            offsets = range(start, min(start + batch_size, INDEX_BYTES), DOWNLOAD_CHUNK)
+            for chunk in pool.map(read_index_range, offsets):
+                digest.update(chunk)
+                output.write(chunk)
+                downloaded += len(chunk)
+                progress = downloaded * 10 // INDEX_BYTES
+                if progress > last_progress:
+                    print(f"İndirme %{progress * 10}", flush=True)
+                    last_progress = progress
+    if digest.hexdigest() != INDEX_SHA256:
+        raise ValueError("İndirilen dizin arşivi SHA-256 doğrulamasını geçemedi.")
 
 
 def prepare_full_index():
