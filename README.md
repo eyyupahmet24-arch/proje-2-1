@@ -1,8 +1,6 @@
 # Proje 2.1 · Türkçe Wikipedia arama motoru
 
-Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüstü uygulaması. Kalıcı ters dizin 32 bit düz veya Gap + Variable Byte biçiminde kurulabilir. [Teknik rapor](TEKNIK-RAPOR.md) · [Teknik rapor PDF](https://github.com/eyyupahmet24-arch/proje-2-1/releases/latest/download/Arama21-Teknik-Proje-Raporu.pdf) · [Faz planı](FAZ-PLANI.md)
-
-[Akademik teknik raporu PDF olarak aç](output/pdf/Arama21-Teknik-Proje-Raporu.pdf)
+Türkçe Vikipedi için Boole ve BM25 araması yapan komut satırı ve masaüstü uygulaması. Kalıcı ters dizin 32 bit düz veya Gap + Variable Byte biçiminde kurulabilir. [Teknik proje raporu (PDF)](output/pdf/Arama21-Teknik-Proje-Raporu.pdf) · [Raporun Markdown sürümü](TEKNIK-RAPOR.md) · [Faz planı](FAZ-PLANI.md)
 
 ## Klon ve kurulum
 
